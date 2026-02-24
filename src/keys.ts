@@ -15,6 +15,7 @@ export namespace TokenServiceConstants {
 export namespace TokenServiceBindings {
   export const TOKEN_SECRET = BindingKey.create<string>(
     'services.jwt.secret',
+    'services.jwtt.expiresIn',
   );
   export const TOKEN_EXPIRES_IN = BindingKey.create<string>(
     'services.jwt.expiresIn',
