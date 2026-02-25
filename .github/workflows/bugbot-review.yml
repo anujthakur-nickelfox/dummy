@@ -1,0 +1,61 @@
+name: Bugbot AI Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  code-review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    
+    steps:
+      - name: Checkout PR code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      
+      - name: Fetch base branch
+        run: |
+          git fetch origin ${{ github.base_ref }}
+      
+      - name: Checkout Bugbot from separate repo
+        uses: actions/checkout@v4
+        with:
+          repository: anujthakur-nickelfox/bugbot
+          path: bugbot
+          ref: main
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      
+      - name: Install Bugbot
+        run: |
+          cd bugbot
+          npm install
+          npm run build
+      
+      - name: Run Bugbot Review
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_PR_NUMBER: ${{ github.event.pull_request.number }}
+          GITHUB_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node bugbot/dist/cli.js \
+            --base=origin/${{ github.base_ref }} \
+            --head=HEAD \
+            --github
+      
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bugbot-results
+          path: result.json
