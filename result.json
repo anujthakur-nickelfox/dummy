@@ -1,0 +1,34 @@
+{
+  "riskScore": 50,
+  "level": "Medium",
+  "findings": [
+    {
+      "file": "src/keys.ts",
+      "line": 19,
+      "type": "TYPE_ERROR",
+      "message": "The `BindingKey.create` method for `TOKEN_SECRET` is incorrectly called with two arguments. Based on common usage and the surrounding code (lines 18 and 21), this method expects a single string argument for the binding key identifier. Passing a second argument will likely result in a TypeScript compilation error or a runtime error due to an invalid number of arguments.",
+      "impact": [],
+      "severity": "high"
+    },
+    {
+      "file": "src/keys.ts",
+      "line": 19,
+      "type": "LOGIC_BUG",
+      "message": "The string `'services.jwtt.expiresIn'` is conceptually related to token expiration, not the token secret. It is incorrectly added as a second argument to the `TOKEN_SECRET` binding. This value should either be used to define a separate binding (e.g., similar to `TOKEN_EXPIRES_IN`) or is a redundant/misplaced definition. It does not belong as an argument to `TOKEN_SECRET`.",
+      "impact": [],
+      "severity": "high"
+    },
+    {
+      "file": "src/keys.ts",
+      "line": 19,
+      "type": "SYNTAX_ERROR",
+      "message": "There is a typo in the binding key string `'services.jwtt.expiresIn'`. It should likely be `'services.jwt.expiresIn'` (with one 't' in 'jwt') to match the standard naming convention used elsewhere in the file (e.g., `services.jwt.secret`, `services.jwt.expiresIn`).",
+      "impact": [],
+      "severity": "medium"
+    }
+  ],
+  "analyzedFiles": [
+    "src/keys.ts"
+  ],
+  "timestamp": "2026-02-25T05:10:50.954Z"
+}
