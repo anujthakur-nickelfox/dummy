@@ -1,0 +1,3 @@
+[submodule ".github/bugbot"]
+	path = .github/bugbot
+	url = https://github.com/anujthakur-nickelfox/Bugbot
